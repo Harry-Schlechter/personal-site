@@ -29,14 +29,19 @@ const Projects: React.FC = () => {
                 </div>
                 <div className="botBox">
                     <ul>
-                        <li>Personal life OS with an AI agent runtime — SMS/Telegram interface for health, fitness, finance, and scheduling via natural conversation</li>
+                        <li>Designed and built a personal multi-agent AI operating system with custom LLM personas, MCP integrations, automated financial workflows, and real-time Telegram interfaces</li>
                         <li>Multi-agent system: automated morning briefings, evening check-ins, daily financial sync, and Google Calendar integration</li>
                         <li>Chrome extension for universal capture routed to Supabase with AI-powered categorization</li>
                         <li>Custom generated dashboard pages (Spaces) — trip recaps, project hubs, and weekly reports as declarative React pages, auto-deployed to Netlify</li>
-                        <li>React | TypeScript | Supabase | Node.js | Netlify | OpenClaw</li>
+                        <li>Claude API | MCP | Python | TypeScript | Supabase | Node.js | Netlify | OpenClaw</li>
                     </ul>
                 </div>
                 <div className='projLinks'>
+                    <div className="linkBoxProj">
+                        <a href="https://dyno.harryschlechter.com/sample">
+                            <FaGlobe size={30} color="black"/>
+                        </a>
+                    </div>
                     <div className="linkBoxProj">
                         <a href="https://github.com/Harry-Schlechter/openclaw-lifeos">
                             <FaGithub size={30} color="black"/>

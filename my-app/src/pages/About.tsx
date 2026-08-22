@@ -19,9 +19,9 @@ const About: React.FC = () => {
         'Languages': ['Python', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'C', 'R', 'HTML', 'CSS'],
         'Frontend': ['React', 'Next.js', 'Angular', 'Material UI', 'Responsive Design'],
         'Backend': ['Node.js', 'Django', 'FastAPI', 'Spring Boot', 'Flask'],
-        'AI & ML': ['OpenAI API', 'Anthropic Claude', 'LangChain', 'Llama', 'Gemini', 'GitHub Copilot'],
-        'Database': ['PostgreSQL', 'Oracle', 'BigQuery', 'Prisma', 'Supabase'],
-        'Cloud & DevOps': ['AWS (ECS, RDS, S3, Lambda)', 'Google Cloud', 'Docker', 'Terraform', 'GitHub Workflows', 'Maven'],
+        'AI & ML': ['OpenAI API', 'Anthropic Claude', 'LangChain', 'MCP', 'RAG', 'Llama', 'Gemini', 'GitHub Copilot'],
+        'Database': ['PostgreSQL', 'pgvector', 'Oracle', 'BigQuery', 'Prisma', 'Supabase'],
+        'Cloud & DevOps': ['AWS (ECS, RDS, S3, Lambda)', 'Google Cloud', 'Docker', 'Terraform', 'GitHub Actions', 'Maven'],
         'Data & Messaging': ['Apache Airflow', 'Kafka', 'ActiveMQ', 'Redis', 'Data ETL'],
         'Tools & Testing': ['Git', 'Agile', 'Unit Testing (JUnit, Mockito, Jest)', 'Splunk']
     };
@@ -40,7 +40,7 @@ const About: React.FC = () => {
                 </div>
                 <div className="hero-content">
                     <h1 className="hero-title">Harry Schlechter</h1>
-                    <p className="hero-subtitle">Senior Software Engineer at Trinity Life Sciences</p>
+                    <p className="hero-subtitle">Senior Software Engineer | Multi-Agent AI Systems</p>
                     <div className="hero-divider"></div>
                     <div className="hero-info-grid">
                         <div className="info-item">
@@ -92,7 +92,7 @@ const About: React.FC = () => {
                             <FaBrain size={40} />
                         </div>
                         <h3>Enterprise AI Engineering</h3>
-                        <p>Building agentic and generative AI platforms deployed to leading pharmaceutical and life sciences clients. Designing multi-agent systems, communication protocols, and production-grade deployments.</p>
+                        <p>Building and deploying agentic AI platforms at enterprise scale — designing multi-agent systems, LangChain architectures, MCP integrations, and production-grade deployments.</p>
                     </div>
                     <div className="feature-card web-card">
                         <div className="card-icon">
@@ -157,7 +157,7 @@ const About: React.FC = () => {
                 
                 <div className="story-card">
                     <h3>🚀 What I'm Building</h3>
-                    <p>I'm a Senior Software Engineer at Trinity Life Sciences, where I build AI platforms used by major pharmaceutical companies. In under a year, I went from individual contributor to owning the platform's architecture — designing agent communication protocols, leading client deployments, and becoming the team's go-to for production support. I was promoted to Senior at 24.</p>
+                    <p>I'm a Senior Software Engineer specializing in multi-agent AI systems — building agentic platforms, designing agent communication protocols, and leading end-to-end production deployments. In under a year, I went from IC to owning the platform's agentic architecture and was promoted to Senior at 24.</p>
                 </div>
 
                 <div className="story-card">

@@ -33,12 +33,11 @@ const Experience: React.FC = () => {
                 <div className="botBox">
                     <ul>
                         <li>Led technical delivery for a cross-functional team including a frontend engineer and intern — managing scoping, product alignment, and prioritization across concurrent initiatives</li>
-                        <li>Coordinated integration of 50+ AI pharma advisors into a unified client platform — aligning technical requirements across 15+ solution owners spanning client, client engineering, and product teams</li>
-                        <li>Competed in a major pharma client vendor hackathon — built 5 production-ready LangChain agents and 30+ reusable tools integrating live client data end-to-end in under one month</li>
+                        <li>Served as senior forward deployed engineer at a major pharmaceutical client — ported the platform to their environment, trained offshore engineers, and managed releases</li>
+                        <li>Competed in a vendor hackathon at that client — built 5+ production-ready LangChain agents and 30+ reusable tools with custom data integrations end-to-end in under one month</li>
+                        <li>Helped drive the platform's evolution toward a generalized agentic AI architecture — integrated LangChain deep agents and established MCP (Model Context Protocol) connections for standardized model interfacing across external teams</li>
                         <li>Designed and shipped a configurable dashboard builder enabling non-technical business users to create and deploy custom dashboards within the platform, including a code widget framework for technical teams</li>
-                        <li>Drove platform evolution toward a generalized agentic architecture using LangChain deep agents, designing modular interfaces for external engineering teams to plug in custom AI workflows without core platform changes</li>
-                        <li>Built a configurable external agent response builder and established MCP connections to standardize AI model interfacing across the platform</li>
-                        <li>Drove company-wide AI adoption by authoring AGENTS.md engineering standards and leading team enablement on LLM tooling</li>
+                        <li>Led team AI coding assistant adoption</li>
                     </ul>
                 </div>
             </div>
@@ -54,11 +53,10 @@ const Experience: React.FC = () => {
                 <div className="botBox">
                     <ul>
                         <li>Developed core systems of an enterprise AI platform that evolved into a multi-agent system deployed to major pharmaceutical clients</li>
-                        <li>Served as forward-deployed engineer for a top pharma client — ported the platform to their environment, trained a team of offshore engineers, and delivered a stable production release</li>
                         <li>Designed agent-to-agent communication protocols that allowed internal data science teams to plug their own AI models into the platform, expanding its capabilities without core code changes</li>
                         <li>Architected a dynamic application configuration system giving clients full control over how users navigate, interact with, and launch AI-powered workflows</li>
                         <li>Created an internal AI agent in Microsoft Teams that automated platform support, cutting error discovery time from 15 minutes to 15 seconds</li>
-                        <li>Owned internal platform support after a senior engineer's departure, becoming the team's domain expert</li>
+                        <li>Took ownership of platform support after a senior engineer's departure — became the team's internal domain expert on platform behavior and client escalations</li>
                     </ul>
                 </div>
             </div>
