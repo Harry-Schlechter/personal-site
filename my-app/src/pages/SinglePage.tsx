@@ -179,8 +179,7 @@ const SinglePage: React.FC = () => {
             date: '2025–pres',
             description: 'Personal multi-agent AI operating system with custom LLM personas, MCP integrations, automated financial workflows, and real-time Telegram interfaces. Includes automated briefings, a Chrome capture extension, and generated dashboard pages auto-deployed to Netlify.',
             tech: ['Claude API', 'MCP', 'Python', 'TypeScript', 'Supabase', 'Node.js', 'Netlify', 'OpenClaw'],
-            live: 'https://dyno.harryschlechter.com/sample',
-            github: 'https://github.com/Harry-Schlechter/openclaw-lifeos'
+            live: 'https://dyno.harryschlechter.com/sample'
         },
         {
             name: 'Boxrooster',
@@ -248,7 +247,7 @@ const SinglePage: React.FC = () => {
                 <div className="sp-about-grid">
                     <div className="sp-about-card">
                         <h3>🚀 What I Build</h3>
-                        <p>Senior Software Engineer specializing in multi-agent AI systems — building agentic platforms, designing agent communication protocols, and leading end-to-end production deployments. In under a year I went from mid-level IC to Senior at 24 — serving as forward-deployed engineer for a major pharmaceutical client and driving key decisions on the platform's agentic architecture.</p>
+                        <p>Senior Software Engineer specializing in multi-agent AI systems — building agentic platforms, designing agent communication protocols, and leading end-to-end production deployments. In under a year I went from IC to Senior at 24 — serving as forward-deployed engineer for a major pharmaceutical client and driving key decisions on the platform's agentic architecture.</p>
                     </div>
                     <div className="sp-about-card">
                         <h3>💼 Builder Mentality</h3>
