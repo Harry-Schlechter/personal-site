@@ -63,7 +63,6 @@ const SinglePage: React.FC = () => {
                     date: 'Mar 2026 – Present',
                     current: true,
                     bullets: [
-                        'Led technical delivery for a cross-functional team including a frontend engineer and intern — managing scoping, product alignment, and prioritization across concurrent initiatives',
                         'Served as senior forward deployed engineer at a major pharmaceutical client — ported the platform to their environment, trained offshore engineers, and managed releases',
                         'Competed in a vendor hackathon at that client — built 5+ production-ready LangChain agents and 30+ reusable tools with custom data integrations end-to-end in under one month',
                         "Helped drive the platform's evolution toward a generalized agentic AI architecture — integrated LangChain deep agents and established MCP (Model Context Protocol) connections for standardized model interfacing across external teams",
@@ -249,7 +248,7 @@ const SinglePage: React.FC = () => {
                 <div className="sp-about-grid">
                     <div className="sp-about-card">
                         <h3>🚀 What I Build</h3>
-                        <p>Senior Software Engineer specializing in multi-agent AI systems — building agentic platforms, designing agent communication protocols, and leading end-to-end production deployments. In under a year I went from IC to owning the platform's agentic architecture, and was promoted to Senior at 24.</p>
+                        <p>Senior Software Engineer specializing in multi-agent AI systems — building agentic platforms, designing agent communication protocols, and leading end-to-end production deployments. In under a year I went from mid-level IC to Senior at 24 — serving as forward-deployed engineer for a major pharmaceutical client and driving key decisions on the platform's agentic architecture.</p>
                     </div>
                     <div className="sp-about-card">
                         <h3>💼 Builder Mentality</h3>
