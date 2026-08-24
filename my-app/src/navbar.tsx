@@ -2,15 +2,12 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import './navbar.css';
 import logo from './pages/mainlogo.png';
 import { FaBars } from 'react-icons/fa';
-import { useMode } from './context/ModeContext';
-import ModeToggle from './components/ModeToggle';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
 const Navbar: React.FC = () => {
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const navRef = useRef<HTMLDivElement>(null);
-  const { mode } = useMode();
   const location = useLocation();
 
   const toggleNav = () => setIsNavOpen(!isNavOpen);
@@ -32,7 +29,7 @@ const Navbar: React.FC = () => {
 
   // Track active section on scroll (personal mode only)
   useEffect(() => {
-    if (mode !== 'personal' || location.pathname !== '/') return;
+    if (location.pathname !== '/') return;
     
     const sections = ['hero', 'about', 'dashboard', 'skills', 'experience', 'projects', 'connect'];
     const observer = new IntersectionObserver(
@@ -52,7 +49,7 @@ const Navbar: React.FC = () => {
     });
 
     return () => observer.disconnect();
-  }, [mode, location.pathname]);
+  }, [location.pathname]);
 
   const scrollTo = (id: string) => {
     setIsNavOpen(false);
@@ -61,8 +58,6 @@ const Navbar: React.FC = () => {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };
-
-  const handleLinkClick = () => setIsNavOpen(false);
 
   const personalLinks = [
     { id: 'about', label: 'About' },
@@ -75,37 +70,21 @@ const Navbar: React.FC = () => {
   return (
     <nav className="navbar" ref={navRef}>
       <div className="navbar-left">
-        {mode === 'personal' ? (
-          <a href="#hero" onClick={(e) => { e.preventDefault(); scrollTo('hero'); }}>
-            <img src={logo} alt="logo" className="logo" />
-          </a>
-        ) : (
-          <Link to="/" onClick={handleLinkClick}>
-            <img src={logo} alt="logo" className="logo" />
-          </Link>
-        )}
-        <ModeToggle />
+        <a href="#hero" onClick={(e) => { e.preventDefault(); scrollTo('hero'); }}>
+          <img src={logo} alt="logo" className="logo" />
+        </a>
       </div>
       <div className="toggle-button" onClick={toggleNav}>
         <FaBars />
       </div>
       <ul className={`navbar-links ${isNavOpen ? 'active' : ''}`}>
-        {mode === 'personal' ? (
-          personalLinks.map((link) => (
-            <li key={link.id} className={`under ${activeSection === link.id ? 'active-link' : ''}`}>
-              <a href={`#${link.id}`} onClick={(e) => { e.preventDefault(); scrollTo(link.id); }}>
-                {link.label}
-              </a>
-            </li>
-          ))
-        ) : (
-          <>
-            <li className="under"><Link to="/services" onClick={handleLinkClick}>Services</Link></li>
-            <li className="under"><Link to="/portfolio" onClick={handleLinkClick}>Portfolio</Link></li>
-            <li className="under"><Link to="/pricing" onClick={handleLinkClick}>Pricing</Link></li>
-            <li className="under"><Link to="/contact" onClick={handleLinkClick}>Contact</Link></li>
-          </>
-        )}
+        {personalLinks.map((link) => (
+          <li key={link.id} className={`under ${activeSection === link.id ? 'active-link' : ''}`}>
+            <a href={`#${link.id}`} onClick={(e) => { e.preventDefault(); scrollTo(link.id); }}>
+              {link.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
   );
