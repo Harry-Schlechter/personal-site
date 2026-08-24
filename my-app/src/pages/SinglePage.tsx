@@ -9,6 +9,7 @@ import pitt from './pittSCI.jpeg';
 import emp from './emp.webp';
 import grocy from './grocy.webp';
 import rooster from './rooster.png';
+import dyno from './mainlogo.png';
 import heart from './hearts2.png';
 import resumeLink from '../ResumeLink';
 import LiveDashboard from '../components/LiveDashboard';
@@ -45,8 +46,8 @@ const SinglePage: React.FC = () => {
         'Languages': ['Python', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'C', 'HTML', 'CSS'],
         'Frontend': ['React', 'Next.js', 'Angular', 'Material UI', 'Tailwind CSS', 'Shopify'],
         'Backend': ['Node.js', 'Django', 'FastAPI', 'Spring Boot', 'Flask'],
-        'AI & ML': ['OpenAI API', 'Anthropic Claude', 'LangChain', 'Llama', 'Gemini'],
-        'Database': ['PostgreSQL', 'Oracle', 'BigQuery', 'Prisma', 'Supabase'],
+        'AI & ML': ['OpenAI API', 'Anthropic Claude', 'LangChain', 'MCP', 'RAG', 'Llama', 'Gemini'],
+        'Database': ['PostgreSQL', 'pgvector', 'Oracle', 'BigQuery', 'Prisma', 'Supabase'],
         'Cloud & DevOps': ['AWS', 'Google Cloud', 'Docker', 'Terraform', 'GitHub Actions', 'Netlify'],
         'Data & Messaging': ['Apache Airflow', 'Kafka', 'ActiveMQ', 'Redis'],
         'Tools': ['Git', 'Agile', 'JUnit', 'Mockito', 'Jest', 'Splunk', 'Microsoft Teams API']
@@ -61,7 +62,14 @@ const SinglePage: React.FC = () => {
                     title: 'Senior Software Engineer',
                     date: 'Mar 2026 – Present',
                     current: true,
-                    bullets: []
+                    bullets: [
+                        'Led technical delivery for a cross-functional team including a frontend engineer and intern — managing scoping, product alignment, and prioritization across concurrent initiatives',
+                        'Served as senior forward deployed engineer at a major pharmaceutical client — ported the platform to their environment, trained offshore engineers, and managed releases',
+                        'Competed in a vendor hackathon at that client — built 5+ production-ready LangChain agents and 30+ reusable tools with custom data integrations end-to-end in under one month',
+                        "Helped drive the platform's evolution toward a generalized agentic AI architecture — integrated LangChain deep agents and established MCP (Model Context Protocol) connections for standardized model interfacing across external teams",
+                        'Designed and shipped a configurable dashboard builder enabling non-technical business users to create and deploy custom dashboards within the platform, including a code widget framework for technical teams',
+                        'Led team AI coding assistant adoption'
+                    ]
                 },
                 {
                     title: 'Software Engineer',
@@ -69,11 +77,10 @@ const SinglePage: React.FC = () => {
                     current: false,
                     bullets: [
                         'Developed core systems of an enterprise AI platform that evolved into a multi-agent system deployed to major pharmaceutical clients',
-                        'Served as forward-deployed engineer for a top pharma client — ported the platform to their environment, trained a team of offshore engineers, and delivered a stable production release',
                         'Designed agent-to-agent communication protocols that allowed internal data science teams to plug their own AI models into the platform, expanding its capabilities without core code changes',
                         'Architected a dynamic application configuration system giving clients full control over how users navigate, interact with, and launch AI-powered workflows',
                         'Created an internal AI agent in Microsoft Teams that automated platform support, cutting error discovery time from 15 minutes to 15 seconds',
-                        "Owned internal platform support after a senior engineer's departure, becoming the team's domain expert"
+                        "Took ownership of platform support after a senior engineer's departure — became the team's internal domain expert on platform behavior and client escalations"
                     ]
                 }
             ]
@@ -168,6 +175,15 @@ const SinglePage: React.FC = () => {
 
     const projects = [
         {
+            name: 'Dyno AI',
+            image: dyno,
+            date: '2025–pres',
+            description: 'Personal multi-agent AI operating system with custom LLM personas, MCP integrations, automated financial workflows, and real-time Telegram interfaces. Includes automated briefings, a Chrome capture extension, and generated dashboard pages auto-deployed to Netlify.',
+            tech: ['Claude API', 'MCP', 'Python', 'TypeScript', 'Supabase', 'Node.js', 'Netlify', 'OpenClaw'],
+            live: 'https://dyno.harryschlechter.com/sample',
+            github: 'https://github.com/Harry-Schlechter/openclaw-lifeos'
+        },
+        {
             name: 'Boxrooster',
             image: rooster,
             date: '2025',
@@ -213,7 +229,7 @@ const SinglePage: React.FC = () => {
                     </div>
                     <h1 className="sp-hero-name">Harry Schlechter</h1>
                     <p className="sp-hero-title">Senior Software Engineer</p>
-                    <p className="sp-hero-subtitle">Building enterprise AI platforms at Trinity Life Sciences</p>
+                    <p className="sp-hero-subtitle">Multi-Agent AI Systems</p>
 
                     <div className="sp-hero-links">
                         <a href="mailto:harry.schlechter391@gmail.com" aria-label="Email"><FaEnvelope /></a>
@@ -233,7 +249,7 @@ const SinglePage: React.FC = () => {
                 <div className="sp-about-grid">
                     <div className="sp-about-card">
                         <h3>🚀 What I Build</h3>
-                        <p>Senior Software Engineer at Trinity Life Sciences, where I build AI platforms for pharmaceutical companies. My work focuses on multi-agent systems, internal tooling, and making complex workflows simple for non-technical users.</p>
+                        <p>Senior Software Engineer specializing in multi-agent AI systems — building agentic platforms, designing agent communication protocols, and leading end-to-end production deployments. In under a year I went from IC to owning the platform's agentic architecture, and was promoted to Senior at 24.</p>
                     </div>
                     <div className="sp-about-card">
                         <h3>💼 Builder Mentality</h3>
