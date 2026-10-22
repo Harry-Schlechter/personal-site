@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaking Into Software</title>
+<meta name="description" content="Interview prep and job-search notes from a 20-minute career workshop breakout: LeetCode-style, AI-assisted take-homes, system design, and landing internships.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f9fb;
+    --surface: #ffffff;
+    --surface-2: #eef4f9;
+    --text: #14202b;
+    --muted: #5a6b7a;
+    --border: #dbe4ec;
+    --accent: #2f7fb8;
+    --accent-soft: rgba(110, 172, 218, 0.18);
+    --ask-bg: #fff6e5;
+    --ask-border: #f0c36a;
+    --ask-text: #6b4a00;
+    --code-bg: #0f1a24;
+    --code-text: #d6e6f3;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d141b;
+      --surface: #142029;
+      --surface-2: #1a2834;
+      --text: #e6eef5;
+      --muted: #93a6b6;
+      --border: #24384a;
+      --accent: #6eacda;
+      --accent-soft: rgba(110, 172, 218, 0.14);
+      --ask-bg: #2a2212;
+      --ask-border: #8a6a24;
+      --ask-text: #f3d48e;
+      --code-bg: #08111a;
+      --code-text: #d6e6f3;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d141b;
+    --surface: #142029;
+    --surface-2: #1a2834;
+    --text: #e6eef5;
+    --muted: #93a6b6;
+    --border: #24384a;
+    --accent: #6eacda;
+    --accent-soft: rgba(110, 172, 218, 0.14);
+    --ask-bg: #2a2212;
+    --ask-border: #8a6a24;
+    --ask-text: #f3d48e;
+    --code-bg: #08111a;
+    --code-text: #d6e6f3;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  code, pre { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+
+  /* Nav / run-of-show */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 880px; margin: 0 auto; padding: 10px 16px;
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  nav a {
+    flex: 0 0 auto; text-decoration: none; color: var(--muted);
+    font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  nav a span { font-weight: 500; opacity: 0.7; margin-left: 4px; }
+  nav a.active { background: var(--accent-soft); color: var(--accent); }
+  .theme-btn {
+    flex: 0 0 auto; margin-left: auto; background: none; border: 1px solid var(--border);
+    color: var(--muted); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer;
+  }
+
+  main { max-width: 880px; margin: 0 auto; padding: 0 16px 64px; }
+
+  header.hero { padding: 56px 0 24px; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.1; margin: 8px 0 12px; letter-spacing: -0.02em; }
+  .lede { color: var(--muted); font-size: 19px; max-width: 640px; margin: 0; }
+
+  section { padding: 40px 0 8px; border-top: 1px solid var(--border); margin-top: 32px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  h2 { font-size: 28px; margin: 0; letter-spacing: -0.01em; }
+  .time {
+    font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft);
+    padding: 3px 10px; border-radius: 999px;
+  }
+  h3 { font-size: 18px; margin: 28px 0 8px; }
+  p { margin: 8px 0; }
+  ul, ol { padding-left: 22px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  li::marker { color: var(--accent); }
+  .big {
+    font-size: 21px; font-weight: 600; line-height: 1.45; margin: 16px 0;
+    padding-left: 16px; border-left: 4px solid var(--accent);
+  }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 16px 0; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
+  }
+  .card h4 { margin: 0 0 4px; font-size: 18px; }
+  .card .role { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
+  .todo { color: var(--muted); font-style: italic; }
+
+  .ask {
+    background: var(--ask-bg); border: 1px solid var(--ask-border); color: var(--ask-text);
+    border-radius: 12px; padding: 12px 16px; margin: 20px 0 8px; font-size: 16px;
+  }
+  .ask strong { display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .steps li {
+    counter-increment: s; margin: 0; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px; font-size: 15px; font-weight: 500;
+  }
+  .steps li::before { content: counter(s); color: var(--accent); font-weight: 700; margin-right: 8px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; padding: 0; list-style: none; }
+  .chips li { margin: 0; background: var(--surface-2); border-radius: 8px; padding: 4px 10px; font-size: 14px; font-weight: 500; }
+
+  pre {
+    background: var(--code-bg); color: var(--code-text); border-radius: 12px; padding: 16px;
+    overflow-x: auto; font-size: 14px; line-height: 1.55; margin: 12px 0;
+  }
+  pre .c { color: #7f97ab; }
+  details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin: 12px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+
+  blockquote.msg {
+    margin: 12px 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; font-size: 16px;
+  }
+  blockquote.msg p { margin: 4px 0; }
+  blockquote.msg.reply { border-left: 4px solid var(--accent); background: var(--accent-soft); }
+
+  .res { list-style: none; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .res li { margin: 0; }
+  .res a {
+    display: block; text-decoration: none; color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; height: 100%;
+  }
+  .res a:hover { border-color: var(--accent); }
+  .res b { display: block; color: var(--accent); }
+  .res small { color: var(--muted); font-size: 14px; }
+
+  .qr-wrap { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-top: 24px; }
+  #qr { background: #fff; padding: 12px; border-radius: 12px; line-height: 0; }
+  #qr img, #qr canvas { width: 160px; height: 160px; }
+
+  .li { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .qr-sm { background: #fff; padding: 6px; border-radius: 8px; line-height: 0; flex: 0 0 auto; }
+  .qr-sm img, .qr-sm canvas { width: 96px; height: 96px; }
+  .li a { font-weight: 600; font-size: 15px; }
+
+  footer { max-width: 880px; margin: 0 auto; padding: 24px 16px 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); }
+
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    header.hero { padding-top: 36px; }
+    h2 { font-size: 24px; }
+    .big { font-size: 18px; }
+  }
+  @media print {
+    nav, .theme-btn { display: none; }
+    section { break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <div class="nav-inner">
+    <a href="#intros">Intros<span>0–3</span></a>
+    <a href="#leetcode">LeetCode<span>3–8</span></a>
+    <a href="#takehome">Take-homes<span>8–12</span></a>
+    <a href="#design">System design<span>12–15</span></a>
+    <a href="#jobs">Getting hired<span>15–19</span></a>
+    <a href="#resources">Resources<span>19–20</span></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme">◐</button>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="eyebrow">Career Workshop · Breakout</div>
+    <h1>Breaking into software</h1>
+    <p class="lede">20 minutes on what tech interviews look like now, how to practice for each kind, and how to get your application read.</p>
+  </header>
+
+  <!-- 1. INTROS -->
+  <section id="intros">
+    <div class="sec-head"><h2>Who we are</h2><span class="time">0–3 min</span></div>
+    <div class="grid">
+      <div class="card">
+        <h4>Harry Schlechter</h4>
+        <p class="role">Senior Software Engineer · Trinity Life Sciences</p>
+        <p>University of Pittsburgh: B.S. in Computer Science &amp; Psychology</p>
+        <p>Lives in the Bronx, NY</p>
+        <div class="li">
+          <div class="qr-sm" data-qr="https://www.linkedin.com/in/harryschlechter"></div>
+          <a href="https://www.linkedin.com/in/harryschlechter" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        </div>
+      </div>
+      <div class="card">
+        <h4>Simon</h4>
+        <p class="role">Senior Software Engineer · Trinity Life Sciences</p>
+        <p>University of Pittsburgh: M.S. in Computer Science</p>
+        <p>Lives in Philadelphia</p>
+        <div class="li">
+          <div class="qr-sm" data-qr="https://www.linkedin.com/in/simonsayshello/"></div>
+          <a href="https://www.linkedin.com/in/simonsayshello/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="ask">
+      <strong>Your turn</strong>
+      Name and year · what you'd want to build or work on · which interview type below makes you most nervous? (We'll spend extra time there.)
+    </div>
+  </section>
+
+  <!-- 2. LEETCODE -->
+  <section id="leetcode">
+    <div class="sec-head"><h2>LeetCode / HackerRank-style</h2><span class="time">3–8 min</span></div>
+    <p>These are still the most common screen, especially for internships. Two flavors:</p>
+    <ul>
+      <li><b>Online assessment (OA):</b> timed (60–90 min) on HackerRank or CodeSignal, auto-graded against hidden tests, often your first filter.</li>
+      <li><b>Live coding:</b> 45–60 min with an engineer in a shared editor. 1–2 problems on data structures and algorithms.</li>
+    </ul>
+
+    <h3>What they're actually grading</h3>
+    <p>Not just whether you solve it. They want to see how you think, so <b>talk out loud the whole time.</b></p>
+    <ol class="steps">
+      <li>Clarify inputs &amp; edge cases</li>
+      <li>Brute force first</li>
+      <li>Optimize</li>
+      <li>Code it</li>
+      <li>Test with an example</li>
+      <li>State time &amp; space Big-O</li>
+    </ol>
+
+    <details>
+      <summary>Example: Two Sum, talked through</summary>
+      <p><i>"Given an array and a target, return the indices of two numbers that add to the target."</i></p>
+      <pre><span class="c"># "Brute force: check every pair. O(n²) time, O(1) space."
+# "Can I do better? For each number I need (target - num).
+#  If I remember what I've seen in a hashmap, that's one pass."</span>
+def two_sum(nums, target):
+    seen = {}                      <span class="c"># value -> index</span>
+    for i, n in enumerate(nums):
+        if target - n in seen:
+            return [seen[target - n], i]
+        seen[n] = i
+<span class="c"># "O(n) time, O(n) space. Let me trace [2,7,11,15], target 9..."</span></pre>
+    </details>
+
+    <h3>How to practice</h3>
+    <p class="big">Start with <a href="https://neetcode.io/roadmap" target="_blank" rel="noopener">NeetCode</a>, and go pattern by pattern. Stay on one pattern until you've mastered it, then move to the next. You don't need to grind all 150.</p>
+    <ul>
+      <li><b>Learn patterns, not problems.</b> Most questions are a remix of about a dozen. Once a pattern clicks, new problems in it stop feeling new:</li>
+    </ul>
+    <ul class="chips">
+      <li>Hashing</li><li>Two pointers</li><li>Sliding window</li><li>Stack</li><li>Binary search</li>
+      <li>Linked lists</li><li>Trees / BFS / DFS</li><li>Heaps</li><li>Graphs</li><li>Backtracking</li><li>Dynamic programming</li>
+    </ul>
+    <ul>
+      <li><b>Timebox 20–30 min.</b> Stuck? Read the solution, understand it, then re-code it from scratch without looking.</li>
+      <li><b>Redo the ones you missed</b> a week later. That's where the learning sticks.</li>
+      <li><b>Practice out loud, with someone watching.</b> It doesn't have to be a programmer. A roommate or parent watching you works, because what you're practicing is thinking clearly under pressure. Solving silently alone is a different skill.</li>
+      <li>A few problems a day for a couple months beats cramming the week before.</li>
+    </ul>
+    <div class="ask"><strong>Ask</strong>Has anyone done an OA yet? What surprised you?</div>
+  </section>
+
+  <!-- 3. TAKE-HOME -->
+  <section id="takehome">
+    <div class="sec-head"><h2>AI-assisted take-homes</h2><span class="time">8–12 min</span></div>
+    <p>A newer format that's growing fast. You get a few hours to a few days to build something real, and you're <b>expected</b> to use AI tools like Claude Code or Cursor.</p>
+
+    <h3>Real example: one I did recently</h3>
+    <div class="card">
+      <p><b>Prompt:</b> build a full-stack app over the FDA's public drug data. Browse drugs, group them into portfolios, suggest improvements, alert on recalls and shortages, plus an AI research assistant that has to refuse medical advice.</p>
+      <p><b>What they said they'd grade</b> (quoted from the prompt):</p>
+      <ul>
+        <li>Full-stack execution: data, backend, frontend, storage working together</li>
+        <li>Reliability: edge cases, bad input, broken AI responses, API failures, duplicates</li>
+        <li><b>"AI-assisted development fluency: can you decompose work, critique AI output, verify what you accept, and demonstrate ownership?"</b></li>
+      </ul>
+      <p>They also listed what they were <i>not</i> grading: visual polish, large-scale design. Read that part closely, because it tells you where not to spend time.</p>
+    </div>
+
+    <p class="big">My biggest takeaway: treat AI as a design partner and have a real design session with it. They want to see that you don't just accept its ideas, and that you bring real opinions of your own.</p>
+    <p>Writing the code is becoming the easy part. Planning and judgment are the bottleneck now, and that's what they're grading. Push back on the AI's suggestions, explain why you chose one approach over another, and be able to defend those choices.</p>
+
+    <h3>How to do well</h3>
+    <ul>
+      <li><b>Read the whole prompt first</b> and ask clarifying questions before you start. They usually invite it.</li>
+      <li><b>Design with AI before you build.</b> Talk through the data model and architecture with it, disagree where you disagree, and write down the plan you settled on. Then hand it small, well-defined chunks.</li>
+      <li><b>Required features before stretch goals.</b> Cutting scope on purpose and saying why looks good.</li>
+      <li><b>Understand every line you accept.</b> Expect a follow-up call where they ask "why did you do it this way?"</li>
+      <li><b>Test the unhappy paths:</b> nulls, duplicates, a failing API, the AI giving a bad answer.</li>
+      <li><b>The README is part of the interview.</b> One-command setup, how to run tests, the decisions and tradeoffs you made, and what you'd do with more time.</li>
+    </ul>
+    <div class="ask"><strong>Ask</strong>How do you use AI when you code right now? Do you read what it writes, or just run it?</div>
+  </section>
+
+  <!-- 4. SYSTEM DESIGN -->
+  <section id="design">
+    <div class="sec-head"><h2>System design</h2><span class="time">12–15 min</span></div>
+    <p>For internships and new grad roles this is usually <b>light or skipped</b>. When it shows up, it's a conversation, not a test with one right answer: "how would you build X?"</p>
+
+    <h3>A simple framework</h3>
+    <ol class="steps">
+      <li>Requirements: what must it do, and how big?</li>
+      <li>API: what endpoints?</li>
+      <li>Data model: what do you store?</li>
+      <li>High-level boxes: client → server → DB, cache, queue</li>
+      <li>Scale &amp; tradeoffs: what breaks first?</li>
+    </ol>
+
+    <h3>Example questions you might get</h3>
+    <ul>
+      <li><b>Design a URL shortener</b> (bit.ly). The classic first one: hashing, a key-value store, reads far outnumbering writes.</li>
+      <li><b>Design a rate limiter.</b> How do you stop one user from making 10,000 requests a second?</li>
+      <li><b>Design a chat app.</b> Real-time delivery, storing messages, online/offline status.</li>
+      <li><b>Design a news feed</b> (Instagram, X). Building the feed ahead of time vs. on request.</li>
+      <li><b>Object-oriented design:</b> a parking lot, an elevator. Classes and relationships, more common for juniors.</li>
+    </ul>
+
+    <h3>Where to learn it</h3>
+    <p class="big"><a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">The System Design Primer</a> on GitHub: free, covers all the core concepts, and has worked solutions to the questions above.</p>
+    <div class="ask"><strong>Try it (1 min)</strong>How would you build a URL shortener? Just say the boxes and arrows.</div>
+  </section>
+
+  <!-- 5. JOBS -->
+  <section id="jobs">
+    <div class="sec-head"><h2>Getting internships &amp; jobs</h2><span class="time">15–19 min</span></div>
+    <p class="big">Timing matters more than how polished your application is. Apply the moment a posting goes up and message people right away. You can beat stronger candidates just by being early and landing in someone's inbox personally.</p>
+    <p>Recruiters are flooded with AI-generated applications. Being early plus a real human message is what gets yours read.</p>
+
+    <h3>The playbook</h3>
+    <ol>
+      <li><b>Be first.</b> Set job alerts and apply the day a role posts. Early applicants get far more replies, and a lot of roles fill before the posting even looks old.</li>
+      <li><b>Get LinkedIn Premium</b> while you're job hunting. You can see who's hiring and message people outside your network.</li>
+      <li><b>Every time you apply, reach out that same day.</b> Send a connection request with a note to everyone you can reasonably relate to: alumni from your school, engineers on that team, the recruiter, people from your hometown or a past job. A referral or a "hey, look at this person" beats 100 cold applications.</li>
+      <li><b>Make it personal, not generic.</b> Use AI to research the company, not to write in your voice. Hiring managers can spot generic AI messages and cover letters.</li>
+      <li><b>Know the calendar.</b> Many internships review on a rolling basis and open in late summer or early fall for the next summer.</li>
+      <li><b>Build real things you can talk about.</b> One project you shipped and can explain in depth beats five tutorial clones. Keep GitHub and LinkedIn current.</li>
+    </ol>
+
+    <h3>The exact message that got me hired</h3>
+    <p>A LinkedIn connection note I sent to a recruiter at Trinity right after applying:</p>
+    <blockquote class="msg">
+      <p>Hi Caroline, Go Birds! My girlfriend is from Philly! I'm Harry a SWE looking to transition roles to the health/science industry. I recently applied to an application developer role at Trinity Life Sciences and wanted to introduce myself. I think I would a great fit!</p>
+    </blockquote>
+    <p style="margin-bottom:4px"><b>Her reply:</b></p>
+    <blockquote class="msg reply">
+      <p>Hi Harry, thanks for the connection request! I'll send a note to my team that is running the Engineer search :)</p>
+    </blockquote>
+    <p>It wasn't polished (there's even a typo). It worked because it was <b>human</b> (a real personal hook), <b>short</b>, <b>sent right after applying</b>, and said exactly which role I wanted.</p>
+
+    <h3>It's a numbers game</h3>
+    <p>Every message you send ends one of two ways: the person ignores you, or they help you. Help might be a referral, passing your resume to the hiring team, or just advice. Ignoring you costs you nothing.</p>
+    <p>If only 1 in 10 people reply, you don't need a better message. You need to send more of them: message 50 people and about 5 will help.</p>
+    <p class="big">"Do so much volume that it would be unreasonable for you to fail."</p>
+
+    <h3>A template to start from</h3>
+    <blockquote class="msg">
+      <p>Hi Jordan, I'm a junior at [school] studying CS. I just applied to the SWE intern role on your team and saw you went to [school] too. I'd love to hear what you work on day to day if you have 10 minutes sometime. Thanks!</p>
+    </blockquote>
+    <p style="color:var(--muted);font-size:15px">Short, specific, a real reason you picked them, and an easy ask. Notes are capped at about 300 characters, so this length works.</p>
+    <div class="ask"><strong>Ask</strong>Where are you applying right now? Who do you already know at those companies?</div>
+  </section>
+
+  <!-- 6. RESOURCES -->
+  <section id="resources">
+    <div class="sec-head"><h2>Resources</h2><span class="time">19–20 min · Q&amp;A</span></div>
+    <ul class="res">
+      <li><a href="https://neetcode.io/roadmap" target="_blank" rel="noopener"><b>NeetCode</b><small>Roadmap + NeetCode 150 with video walkthroughs. Start here.</small></a></li>
+      <li><a href="https://leetcode.com/problemset/" target="_blank" rel="noopener"><b>LeetCode</b><small>Where you'll actually solve the problems.</small></a></li>
+      <li><a href="https://www.hackerrank.com/domains/algorithms" target="_blank" rel="noopener"><b>HackerRank</b><small>Get used to the OA environment before a real one.</small></a></li>
+      <li><a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener"><b>System Design Primer</b><small>Free system design concepts + practice questions.</small></a></li>
+      <li><a href="https://github.com/ByteByteGoHq/system-design-101" target="_blank" rel="noopener"><b>System Design 101 (ByteByteGo)</b><small>Visual, bite-sized explanations of how real systems work.</small></a></li>
+      <li><a href="https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction" target="_blank" rel="noopener"><b>Hello Interview</b><small>Step-by-step system design walkthroughs, interview format.</small></a></li>
+      <li><a href="https://premium.linkedin.com/" target="_blank" rel="noopener"><b>LinkedIn Premium</b><small>Message people outside your network while you hunt.</small></a></li>
+    </ul>
+
+    <div class="qr-wrap">
+      <div id="qr" aria-label="QR code linking to this page"></div>
+      <div>
+        <p style="margin:0;font-weight:600">Scan to keep this page</p>
+        <p style="margin:4px 0 0"><a href="https://harryschlechter.com/career-workshop">harryschlechter.com/career-workshop</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Questions later? Reach out on LinkedIn. Good luck out there.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  // QR codes (always dark-on-white so they scan in either theme)
+  function makeQR(el, text, size) {
+    try {
+      new QRCode(el, { text: text, width: size, height: size, colorDark: '#000000', colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M });
+    } catch (e) { el.style.display = 'none'; }
+  }
+  makeQR(document.getElementById('qr'), 'https://harryschlechter.com/career-workshop', 320);
+  document.querySelectorAll('[data-qr]').forEach(function (el) {
+    var url = el.getAttribute('data-qr');
+    if (url) makeQR(el, url, 192);
+    else el.closest('.li').style.display = 'none';
+  });
+
+  // Theme toggle
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('themeBtn');
+    try { var saved = localStorage.getItem('cw-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+    btn.addEventListener('click', function () {
+      var current = root.getAttribute('data-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('cw-theme', next); } catch (e) {}
+    });
+  })();
+
+  // Highlight the current section in the nav
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (l) {
+          var on = l.getAttribute('href') === '#' + e.target.id;
+          l.classList.toggle('active', on);
+          if (on && l.scrollIntoView) l.parentNode.scrollTo({ left: l.offsetLeft - 16, behavior: 'smooth' });
+        });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('section').forEach(function (s) { obs.observe(s); });
+  })();
+</script>
+</body>
+</html>
