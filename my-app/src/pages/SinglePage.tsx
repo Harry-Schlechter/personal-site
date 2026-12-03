@@ -174,11 +174,11 @@ const SinglePage: React.FC = () => {
 
     const projects = [
         {
-            name: 'Dyno AI',
+            name: 'Dyno — Personal AI OS',
             image: dyno,
             date: '2025–pres',
-            description: 'Personal multi-agent AI operating system with custom LLM personas, MCP integrations, automated financial workflows, and real-time Telegram interfaces. Includes automated briefings, a Chrome capture extension, and generated dashboard pages auto-deployed to Netlify.',
-            tech: ['Claude API', 'MCP', 'Python', 'TypeScript', 'Supabase', 'Node.js', 'Netlify', 'OpenClaw'],
+            description: 'One Claude-based agent that runs my life 24/7. Tracks health (Fitbit/Garmin), finances (bank sync via SimpleFIN), nutrition, workouts, and schedule in Supabase. 14+ domain skills loaded on demand. Places phone calls via Retell AI, books through a Steel cloud browser, and controls my living-room TV over ADB. Talks back over iMessage and a Jarvis-style real-time voice interface. Runs on a Mac mini M6.',
+            tech: ['Claude API', 'MCP', 'Python', 'TypeScript', 'Supabase', 'Retell AI', 'SimpleFIN', 'ADB', 'OpenClaw'],
             live: 'https://dyno.harryschlechter.com/sample'
         },
         {
@@ -247,11 +247,11 @@ const SinglePage: React.FC = () => {
                 <div className="sp-about-grid">
                     <div className="sp-about-card">
                         <h3>🚀 What I Build</h3>
-                        <p>Senior Software Engineer specializing in multi-agent AI systems — building agentic platforms, designing agent communication protocols, and leading end-to-end production deployments. In under a year I went from IC to Senior at 24 — serving as forward-deployed engineer for a major pharmaceutical client and driving key decisions on the platform's agentic architecture.</p>
+                        <p>Senior Software Engineer specializing in agentic AI systems — building production multi-agent platforms, designing agent communication protocols, and owning end-to-end deployments. In under a year I went from IC to Senior at 24, serving as forward-deployed engineer for a major pharma client and driving key architectural decisions. Outside of work I run Dyno, a personal AI operating system I built from scratch that runs my life 24/7.</p>
                     </div>
                     <div className="sp-about-card">
                         <h3>💼 Builder Mentality</h3>
-                        <p>I don't just write code at work — I build things constantly. Dyno (the chat widget on this site) is my AI life assistant, built on an OpenClaw instance. It has custom memory management, tracks my nutrition/workouts/finances in PostgreSQL, integrates with my calendar, email, and GitHub, and helps run my life.</p>
+                        <p>I don't just write code at work — I build things constantly. Dyno is my personal AI operating system: one agent that tracks health (Fitbit), finances (bank feeds), nutrition, workouts, and schedule in Supabase. It places phone calls, books reservations through a real browser, and controls my living-room TV — all gated behind an approval log. It runs 24/7 on a Mac mini M6 and talks back over iMessage and voice.</p>
                     </div>
                     <div className="sp-about-card">
                         <h3>🎯 Off the Clock</h3>
